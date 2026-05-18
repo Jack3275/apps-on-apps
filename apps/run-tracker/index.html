@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Run Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0d9488">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Run Tracker">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <h1 class="header__title">Run Tracker</h1>
+    <button id="resetBtn" class="btn btn--text">Reset Data</button>
+  </header>
+
+  <main class="container">
+    <!-- Week Navigation -->
+    <section class="week-nav">
+      <button id="prevWeekBtn" class="btn btn--outline btn--icon">&larr;</button>
+      <h2 id="weekLabel" class="week-nav__label">This Week</h2>
+      <button id="nextWeekBtn" class="btn btn--outline btn--icon">&rarr;</button>
+    </section>
+
+    <!-- Weekly Summary -->
+    <section class="summary-strip">
+      <div class="stat-box">
+        <span class="stat-box__value" id="weekCompleted">0/0</span>
+        <span class="stat-box__label">Completed</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-box__value" id="weekDistance">0 km</span>
+        <span class="stat-box__label">Distance</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-box__value" id="weekFeel">&mdash;</span>
+        <span class="stat-box__label">Avg Feel</span>
+      </div>
+    </section>
+
+    <!-- Weekly Plan Table -->
+    <section class="plan-card">
+      <div class="plan-card__header">
+        <h3 class="plan-card__title">Weekly Plan</h3>
+        <p id="planRationale" class="plan-card__rationale"></p>
+      </div>
+      <div id="planBody" class="plan-body">
+        <!-- Populated by app.js -->
+      </div>
+    </section>
+
+    <!-- Generate next week button (shown when viewing current week and all logged) -->
+    <button id="generateBtn" class="btn btn--primary btn--full" hidden>Generate Next Week's Plan</button>
+
+    <!-- Past Weeks History -->
+    <section class="history">
+      <h2 class="history__title">Past Weeks</h2>
+      <div id="pastWeeks">
+        <!-- Populated by app.js -->
+      </div>
+      <p id="emptyHistory" class="history__empty" hidden>No past weeks yet. Complete your first week!</p>
+    </section>
+  </main>
+
+  <!-- Log Modal Overlay -->
+  <div id="logModal" class="modal-overlay" hidden>
+    <div class="modal">
+      <h3 class="modal__title">Log Run</h3>
+      <p id="modalRunInfo" class="modal__info"></p>
+      <p class="modal__label">Did you complete it?</p>
+      <div class="modal__toggle">
+        <button class="toggle-btn selected" data-completed="yes" id="toggleYes">Yes</button>
+        <button class="toggle-btn" data-completed="no" id="toggleNo">No</button>
+      </div>
+      <div id="feelSection">
+        <p class="modal__label">How did it feel?</p>
+        <div class="feel-buttons" id="feelButtons">
+          <button class="feel-btn" data-feel="1">1<span>Struggled</span></button>
+          <button class="feel-btn" data-feel="2">2<span>Hard</span></button>
+          <button class="feel-btn" data-feel="3">3<span>OK</span></button>
+          <button class="feel-btn" data-feel="4">4<span>Good</span></button>
+          <button class="feel-btn" data-feel="5">5<span>Great</span></button>
+        </div>
+      </div>
+      <div class="modal__actions">
+        <button id="saveLogBtn" class="btn btn--primary">Save</button>
+        <button id="cancelLogBtn" class="btn btn--outline">Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('sw.js').catch(() => {});
+    }
+  </script>
+</body>
+</html>
